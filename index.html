@@ -2,11 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Team Roles Check</title>
-<meta name="claude:search" content="A five-minute team roles questionnaire based on Belbin’s nine team roles, in a bold cream, lime and orange style. Answer six questions, then get a role-wheel avatar grouped into social, thinking and action roles, your top two roles, blind spots and who to pair with. Nothing is stored. Similar to a Belbin test or team personality quiz.">
+<title>Team Roles Check | Find your place in the team | mamops.</title>
+<meta name="description" content="A free five-minute Belbin team roles check. Answer six questions to get a role wheel avatar, your top two roles, blind spots and who to pair with. Nothing is stored.">
+<link rel="canonical" href="https://rolecall.mamops.com/">
+<meta name="theme-color" content="#fff1e1">
+<meta name="claude:search" content="A five-minute team roles questionnaire based on Belbin’s nine team roles, in a bold cream, yellow, orange and blue brand style. Answer six questions, then get a role-wheel avatar grouped into social, thinking and action roles, your top two roles, blind spots and who to pair with. Nothing is stored. Similar to a Belbin test or team personality quiz.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mamops.">
+<meta property="og:title" content="Team Roles Check | Find your place in the team">
+<meta property="og:description" content="A free five-minute Belbin team roles check. Get your role wheel avatar, top two roles and who to pair up with. Nothing is stored.">
+<meta property="og:url" content="https://rolecall.mamops.com/">
+<meta property="og:image" content="https://rolecall.mamops.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="mamops. Team Roles Check: Find your place in the team, with a nine-role wheel.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team Roles Check | Find your place in the team">
+<meta name="twitter:description" content="A free five-minute Belbin team roles check. Get your role wheel avatar, top two roles and who to pair up with.">
+<meta name="twitter:image" content="https://rolecall.mamops.com/og-image.png">
+<meta name="twitter:image:alt" content="mamops. Team Roles Check: Find your place in the team, with a nine-role wheel.">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#fff1e1;--ink:#15130f;--mute:#6a5f54;--or:#ff5a1f;--li:#c8f031;--paper:#fff8ef;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fff1e1;--ink:#282538;--mute:#5f5872;--or:#f59024;--li:#ffcb5f;--paper:#fff8ef;--blue:#00557d;--sky:#71a5c0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -47,7 +67,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <body>
 <main id="app"></main>
 <script>
-var F={s:{n:"Social",c:"#c8f031",d:"connecting people, finding opportunities and keeping the group aligned"},t:{n:"Thinking",c:"#15130f",d:"ideas, judgment and deep knowledge"},a:{n:"Action",c:"#ff5a1f",d:"drive, delivery and finishing"}};
+var F={s:{n:"Social",c:"#71a5c0",d:"connecting people, finding opportunities and keeping the group aligned"},t:{n:"Thinking",c:"#00557d",d:"ideas, judgment and deep knowledge"},a:{n:"Action",c:"#f59024",d:"drive, delivery and finishing"}};
 var R={
 coordinator:{n:"Coordinator",c:"CO",f:"s",d:"Clarifies goals, shares out the work and brings out the best in each person.",w:"May delegate too much, or wait for consensus when a quick call is needed.",p:["implementer","finisher"]},
 teamworker:{n:"Teamworker",c:"TW",f:"s",d:"Keeps people cooperating, senses tension early and adapts to what the team needs.",w:"May avoid hard conversations and find it hard to say no.",p:["shaper","evaluator"]},
@@ -94,10 +114,10 @@ function score(){var s={};ORDER.forEach(function(k){s[k]=0});
 st.a.forEach(function(x,qi){s[Q[qi][1][x.a][1]]+=2;s[Q[qi][1][x.b][1]]+=1});return s}
 function famOrder(){var o=[];["s","t","a"].forEach(function(f){ORDER.forEach(function(k){if(R[k].f===f)o.push(k)})});return o}
 function wheel(s,top){
-var o=famOrder(),g="",i,k,L,fc;
-for(i=0;i<9;i++){k=o[i];L=10+s[k]/8*62;fc=F[R[k].f].c;
-g+='<g transform="rotate('+(i*40)+')"><rect x="-10" y="'+(-(28+L))+'" width="20" height="'+L+'" rx="4" fill="'+fc+'" stroke="#15130f" stroke-width="2"'+(s[k]?"":' fill-opacity=".25"')+'/><text y="'+(-(28+L+6))+'" text-anchor="middle" font-size="10" font-weight="800" fill="#15130f" font-family="Helvetica,Arial,sans-serif">'+R[k].c+'</text></g>'}
-return '<svg viewBox="-118 -118 236 236" role="img" aria-label="Your team role wheel, strongest role is '+R[top].n+'"><circle r="104" fill="#fff8ef" stroke="#15130f" stroke-width="2" stroke-dasharray="3 5"/>'+g+'<circle r="30" fill="#15130f"/><text y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#c8f031" font-family="Helvetica,Arial,sans-serif">'+R[top].c+'</text></svg>'}
+var o=famOrder(),g="",i,k,L,fc,a,ly;
+for(i=0;i<9;i++){k=o[i];L=10+s[k]/8*62;fc=F[R[k].f].c;a=i*40;ly=-(28+L+7);
+g+='<g transform="rotate('+a+')"><rect x="-10" y="'+(-(28+L))+'" width="20" height="'+L+'" rx="4" fill="'+fc+'" stroke="'+(s[k]?"#282538":"#8b8799")+'" stroke-width="2"'+(s[k]?"":' fill-opacity=".28"')+'/><text y="'+ly+'"'+(a>90&&a<270?' transform="rotate(180 0 '+ly+')"':'')+' text-anchor="middle" font-size="10" font-weight="800" fill="#282538" font-family="Helvetica,Arial,sans-serif">'+R[k].c+'</text></g>'}
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-118 -118 236 236" role="img" aria-label="Your team role wheel, strongest role is '+R[top].n+'"><circle r="104" fill="#fff8ef" stroke="#282538" stroke-width="2" stroke-dasharray="3 5"/>'+g+'<circle r="30" fill="#282538"/><text y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#ffcb5f" font-family="Helvetica,Arial,sans-serif">'+R[top].c+'</text></svg>'}
 function nm(k){return R[k].n}
 function results(){
 var s=score(),r=ORDER.slice().sort(function(x,y){return s[y]-s[x]||ORDER.indexOf(x)-ORDER.indexOf(y)});
@@ -118,16 +138,34 @@ h+='<div class="sec"><h3>Where you fit with others</h3>'+
 '<p>Pair up with <b>'+need.slice(0,3).map(nm).join("</b>, <b>")+'</b>. They tend to cover what your top roles skip.</p>'+
 '<p>Your quietest roles are <b>'+nm(low[1])+'</b> and <b>'+nm(low[0])+'</b>. That is not a flaw to fix. It shows where you gain from teammates who are strong there, or from a simple checklist or habit.</p>'+
 '<p style="margin:0">To use this with a team, ask everyone to take the check and compare top roles. A balanced team has all nine covered. Gaps are best filled on purpose.</p></div>'+
-'<div class="row"><button class="btn" id="copy">Copy my result</button><button class="ghost" id="again">Take it again</button></div><p class="mute" id="msg" role="status" style="margin-top:14px"></p>';
-app.innerHTML=h;st.txt="My team roles: primary "+nm(p)+", secondary "+nm(q)+". Quietest: "+nm(low[1])+", "+nm(low[0])+"."}
+'<div class="row"><button class="btn" id="copy">Copy wheel image</button><button class="ghost" id="again">Take it again</button></div><p class="mute" id="msg" role="status" style="margin-top:14px"></p>';
+app.innerHTML=h}
+function downloadWheel(c){var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="role-wheel.png";document.body.appendChild(a);a.click();a.remove()}
+function copyWheel(){
+var m=document.getElementById("msg"),svg=document.querySelector(".hero svg");
+if(!svg)return;
+var xml=new XMLSerializer().serializeToString(svg),img=new Image();
+img.onload=function(){
+var S=944,c=document.createElement("canvas");c.width=S;c.height=S;
+var x=c.getContext("2d");x.fillStyle="#fff1e1";x.fillRect(0,0,S,S);x.drawImage(img,0,0,S,S);
+c.toBlob(function(b){
+if(!b){m.textContent="Could not make the image.";return}
+var fail=function(){downloadWheel(c);m.textContent="Clipboard blocked, wheel downloaded instead."};
+try{
+if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){
+navigator.clipboard.write([new ClipboardItem({"image/png":b})]).then(function(){m.textContent="Wheel copied to clipboard."},fail)
+}else{fail()}
+}catch(e){fail()}
+},"image/png")};
+img.onerror=function(){m.textContent="Could not make the image."};
+img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml)}
 app.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
 if(t.id==="go"){fresh();quiz()}
 else if(t.dataset.i!==undefined){pick(+t.dataset.i)}
 else if(t.id==="next"){if(st.q<Q.length-1){st.q++;quiz()}else{results()}window.scrollTo(0,0)}
 else if(t.id==="back"){st.q--;quiz()}
 else if(t.id==="again"){fresh();quiz();window.scrollTo(0,0)}
-else if(t.id==="copy"){var m=document.getElementById("msg");
-try{navigator.clipboard.writeText(st.txt).then(function(){m.textContent="Copied."},function(){m.textContent=st.txt})}catch(x){m.textContent=st.txt}}});
+else if(t.id==="copy"){copyWheel()}});
 intro();
 </script>
 </body>
