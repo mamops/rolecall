@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team Roles Check</title>
+<meta name="claude:search" content="A five-minute team roles questionnaire based on Belbin’s nine team roles, in a bold cream, lime and orange style. Answer six questions, then get a role-wheel avatar grouped into social, thinking and action roles, your top two roles, blind spots and who to pair with. Nothing is stored. Similar to a Belbin test or team personality quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff1e1;--ink:#15130f;--mute:#6a5f54;--or:#ff5a1f;--li:#c8f031;--paper:#fff8ef;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 18px 72px}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;margin:0 0 34px}.brand i{color:var(--or);font-style:normal}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0 0 .45em}
+h1{font-size:clamp(2.3rem,9vw,3.4rem)}h2{font-size:1.9rem}h3{font-size:1.15rem;letter-spacing:-.01em}
+p{margin:0 0 1em}.mute{color:var(--mute)}
+mark{background:var(--li);color:var(--ink);padding:0 .15em}
+.sec{border-top:2px solid var(--ink);padding-top:16px;margin-top:28px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.btn{background:var(--or);border:2px solid var(--ink);border-radius:6px;padding:12px 22px;font-weight:800;box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{background:var(--paper);opacity:.45;box-shadow:none;cursor:not-allowed}
+.ghost{background:none;border:2px solid var(--ink);border-radius:6px;padding:12px 18px;font-weight:700}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:0 0 20px}
+.seg i{height:8px;border:2px solid var(--ink);border-radius:2px}.seg i.d{background:var(--ink)}.seg i.c{background:var(--li)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:13px 14px;margin:0 0 10px}
+.opt b{flex:none;width:28px;height:28px;border-radius:4px;border:2px solid var(--ink);display:grid;place-items:center;font-size:.85rem}
+.opt.on1{background:var(--li)}.opt.on1 b{background:var(--ink);color:var(--li)}
+.opt.on2{background:var(--bg);border-style:dashed}.opt.on2 b{background:var(--or)}
+.steps{display:grid;gap:16px;margin:26px 0}
+.steps div{display:grid;grid-template-columns:44px 1fr;gap:6px}
+.steps b{font-size:1.5rem;letter-spacing:-.04em;color:var(--or)}
+.hero{display:grid;place-items:center;margin:0 0 8px}
+.hero svg{width:min(82vw,320px);height:auto}
+.tag{display:inline-block;font-size:.85rem;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:4px;margin-bottom:8px}
+.lg{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:.88rem;margin:0 0 6px}
+.lg span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.rr{display:grid;grid-template-columns:150px 1fr 24px;gap:10px;align-items:center;font-size:.92rem;margin:0 0 8px}
+.rr .t{height:12px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--paper)}
+.rr .t i{display:block;height:100%}
+@media(max-width:420px){.rr{grid-template-columns:118px 1fr 22px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var F={s:{n:"Social",c:"#c8f031",d:"connecting people, finding opportunities and keeping the group aligned"},t:{n:"Thinking",c:"#15130f",d:"ideas, judgment and deep knowledge"},a:{n:"Action",c:"#ff5a1f",d:"drive, delivery and finishing"}};
+var R={
+coordinator:{n:"Coordinator",c:"CO",f:"s",d:"Clarifies goals, shares out the work and brings out the best in each person.",w:"May delegate too much, or wait for consensus when a quick call is needed.",p:["implementer","finisher"]},
+teamworker:{n:"Teamworker",c:"TW",f:"s",d:"Keeps people cooperating, senses tension early and adapts to what the team needs.",w:"May avoid hard conversations and find it hard to say no.",p:["shaper","evaluator"]},
+investigator:{n:"Resource Investigator",c:"RI",f:"s",d:"Finds outside contacts, ideas and opportunities, and brings energy to the team.",w:"Enthusiasm can fade once the novelty is gone.",p:["finisher","implementer"]},
+plant:{n:"Plant",c:"PL",f:"t",d:"Comes up with original ideas and solves problems in unconventional ways.",w:"Can drift into big ideas and overlook practical detail.",p:["implementer","finisher"]},
+evaluator:{n:"Monitor Evaluator",c:"ME",f:"t",d:"Weighs the options soberly and judges accurately.",w:"May seem detached and slow decisions down.",p:["shaper","plant"]},
+specialist:{n:"Specialist",c:"SP",f:"t",d:"Brings deep, rare knowledge and takes pride in mastery.",w:"Can stay narrow and miss the bigger picture.",p:["coordinator","investigator"]},
+shaper:{n:"Shaper",c:"SH",f:"a",d:"Provides the drive and pressure that keep the team moving through obstacles.",w:"Can come across as pushy or impatient.",p:["teamworker","coordinator"]},
+implementer:{n:"Implementer",c:"IM",f:"a",d:"Turns ideas into practical plans and delivers reliably.",w:"Can be inflexible when plans have to change.",p:["plant","investigator"]},
+finisher:{n:"Completer Finisher",c:"CF",f:"a",d:"Checks details, catches errors and makes sure things are truly finished.",w:"Can worry too much and find it hard to let go.",p:["plant","investigator"]}
+};
+var ORDER=Object.keys(R);
+var Q=[
+["When a new project starts, I tend to:",[["Clarify the goal and who should do what","coordinator"],["Look for what could go wrong or be missed","finisher"],["Reach out to people outside the team for contacts and ideas","investigator"],["Dig into the specialist knowledge it needs","specialist"],["Turn it into a practical plan and start on it","implementer"],["Think up an unusual approach nobody has suggested","plant"]]],
+["In team discussions, I:",[["Suggest ideas others find surprising","plant"],["Notice who is unhappy or left out and bring them in","teamworker"],["Weigh every option calmly before committing","evaluator"],["Point out inconsistencies and small errors","finisher"],["Push the group to decide and move","shaper"],["Make sure everyone is heard and the aim stays clear","coordinator"]]],
+["What I contribute most is:",[["Fresh contacts and information","investigator"],["Calm, balanced judgment","evaluator"],["Energy and drive that keeps things moving","shaper"],["A good atmosphere where people cooperate","teamworker"],["Rare, in-depth expertise","specialist"],["Reliable, steady delivery","implementer"]]],
+["I’m happiest when I can:",[["Take on a tough challenge and win","shaper"],["Go deep in my own area","specialist"],["Explore new contacts and possibilities","investigator"],["Lead a group toward a shared goal","coordinator"],["Analyse a problem and judge the evidence","evaluator"],["Come up with ideas without being boxed in","plant"]]],
+["Under a tight deadline, I:",[["Try a completely different way to save time","plant"],["Double-check that everything is finished properly","finisher"],["Support teammates and keep morale up","teamworker"],["Step back and decide what really matters","evaluator"],["Call around for help or resources","investigator"],["Break the work into steps and execute","implementer"]]],
+["People who work with me would say I:",[["Am the one to ask about my field","specialist"],["Am practical and dependable","implementer"],["Can be blunt and impatient when things stall","shaper"],["Never leave things half-done","finisher"],["Get on with almost anyone","teamworker"],["Delegate well and bring out the best in others","coordinator"]]]
+];
+var st={q:0,a:[],txt:""};
+var app=document.getElementById("app");
+var BR='<p class="brand">mamops<i>.</i></p>';
+function fresh(){st.q=0;st.a=Q.map(function(){return{a:null,b:null}})}
+function intro(){
+app.innerHTML=BR+'<h1>Find your place in the <mark>team</mark>.</h1>'+
+'<p class="mute">A five-minute check based on Belbin’s nine team roles. Everyone contributes to a team in a few natural ways. Knowing yours makes it easier to work well with others.</p>'+
+'<div class="steps"><div><b>01</b><p><b style="color:inherit;font-size:1rem">What you do.</b> Answer six short questions. In each one, pick the statement most like you, then the next most like you.</p></div>'+
+'<div><b>02</b><p><b style="color:inherit;font-size:1rem">What you get.</b> A role wheel avatar, your top two roles, your likely blind spots and who to pair up with.</p></div>'+
+'<div><b>03</b><p><b style="color:inherit;font-size:1rem">How it helps a team.</b> When everyone shares their roles, you can see what the team has plenty of, what is missing and who could cover it. Roles describe how you tend to behave, not how good you are.</p></div></div>'+
+'<p class="mute">Nothing is saved or sent anywhere. Answer how you really act in teams, not how you wish you did.</p>'+
+'<button class="btn" id="go">Start the check</button>'}
+function quiz(){
+var q=Q[st.q],c=st.a[st.q],last=st.q===Q.length-1,i,h=BR+'<div class="seg" aria-hidden="true">';
+for(i=0;i<Q.length;i++)h+='<i class="'+(i<st.q?"d":i===st.q?"c":"")+'"></i>';
+h+='</div><p class="mute">Question '+(st.q+1)+' of '+Q.length+'</p><h2>'+q[0]+'</h2><p class="mute">Tap your first choice, then your second choice.</p>';
+q[1].forEach(function(o,i){var m=c.a===i?"1":c.b===i?"2":"";h+='<button class="opt'+(m?" on"+m:"")+'" data-i="'+i+'" aria-pressed="'+(m?"true":"false")+'"><b>'+m+'</b><span>'+o[0]+'</span></button>'});
+h+='<div class="row">'+(st.q?'<button class="ghost" id="back">Back</button>':'')+'<button class="btn" id="next"'+(c.b===null?" disabled":"")+'>'+(last?"See my results":"Next question")+'</button></div>';
+app.innerHTML=h}
+function pick(i){var c=st.a[st.q];
+if(i===c.a){c.a=c.b;c.b=null}else if(i===c.b){c.b=null}else if(c.a===null){c.a=i}else{c.b=i}
+quiz()}
+function score(){var s={};ORDER.forEach(function(k){s[k]=0});
+st.a.forEach(function(x,qi){s[Q[qi][1][x.a][1]]+=2;s[Q[qi][1][x.b][1]]+=1});return s}
+function famOrder(){var o=[];["s","t","a"].forEach(function(f){ORDER.forEach(function(k){if(R[k].f===f)o.push(k)})});return o}
+function wheel(s,top){
+var o=famOrder(),g="",i,k,L,fc;
+for(i=0;i<9;i++){k=o[i];L=10+s[k]/8*62;fc=F[R[k].f].c;
+g+='<g transform="rotate('+(i*40)+')"><rect x="-10" y="'+(-(28+L))+'" width="20" height="'+L+'" rx="4" fill="'+fc+'" stroke="#15130f" stroke-width="2"'+(s[k]?"":' fill-opacity=".25"')+'/><text y="'+(-(28+L+6))+'" text-anchor="middle" font-size="10" font-weight="800" fill="#15130f" font-family="Helvetica,Arial,sans-serif">'+R[k].c+'</text></g>'}
+return '<svg viewBox="-118 -118 236 236" role="img" aria-label="Your team role wheel, strongest role is '+R[top].n+'"><circle r="104" fill="#fff8ef" stroke="#15130f" stroke-width="2" stroke-dasharray="3 5"/>'+g+'<circle r="30" fill="#15130f"/><text y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#c8f031" font-family="Helvetica,Arial,sans-serif">'+R[top].c+'</text></svg>'}
+function nm(k){return R[k].n}
+function results(){
+var s=score(),r=ORDER.slice().sort(function(x,y){return s[y]-s[x]||ORDER.indexOf(x)-ORDER.indexOf(y)});
+var p=r[0],q=r[1],low=r.slice(-2),ties=r.filter(function(k){return s[k]===s[p]});
+var fs={s:0,t:0,a:0};ORDER.forEach(function(k){fs[R[k].f]+=s[k]});
+var fr=["s","t","a"].sort(function(x,y){return fs[y]-fs[x]});
+var h=BR+'<h2>Your role <mark>wheel</mark></h2><div class="hero">'+wheel(s,p)+'</div><div class="lg">'+["s","t","a"].map(function(f){return '<span style="--c:'+F[f].c+'">'+F[f].n+'</span>'}).join("")+'</div>'+
+'<p class="mute" style="text-align:center">Longer bars are roles you use more. The centre shows your strongest role.</p>'+
+(ties.length>1?'<p class="mute">You have '+ties.length+' roles tied for first, which means you flex a lot. Read the top cards as a set.</p>':'');
+[[p,"Primary role"],[q,"Secondary role"]].forEach(function(x){var k=x[0];
+h+='<div class="sec"><span class="tag" style="background:'+(x[1][0]==="P"?"var(--li)":"var(--paper)")+'">'+x[1]+'</span><h3>'+R[k].n+'</h3><p>'+R[k].d+'</p><p class="mute" style="margin:0">Watch for: '+R[k].w+'</p></div>'});
+h+='<div class="sec"><h3>All nine roles</h3>';
+r.forEach(function(k){h+='<div class="rr"><span>'+R[k].n+'</span><span class="t"><i style="width:'+(s[k]/8*100)+'%;background:'+F[R[k].f].c+'"></i></span><span>'+s[k]+'</span></div>'});
+h+='</div><div class="sec"><h3>Your style</h3><p>Your strongest family is <b>'+F[fr[0]].n+'</b>, which is about '+F[fr[0]].d+'. Your quietest family is <b>'+F[fr[2]].n+'</b>, so you may want teammates or habits that cover '+F[fr[2]].d+'.</p></div>';
+var need=[];[p,q].forEach(function(k){R[k].p.forEach(function(x){if(need.indexOf(x)<0&&x!==p&&x!==q)need.push(x)})});
+h+='<div class="sec"><h3>Where you fit with others</h3>'+
+'<p>You add the most as a <b>'+nm(p)+'</b> with a <b>'+nm(q)+'</b> streak. Teammates in those roles will feel familiar, and you can share the load with them.</p>'+
+'<p>Pair up with <b>'+need.slice(0,3).map(nm).join("</b>, <b>")+'</b>. They tend to cover what your top roles skip.</p>'+
+'<p>Your quietest roles are <b>'+nm(low[1])+'</b> and <b>'+nm(low[0])+'</b>. That is not a flaw to fix. It shows where you gain from teammates who are strong there, or from a simple checklist or habit.</p>'+
+'<p style="margin:0">To use this with a team, ask everyone to take the check and compare top roles. A balanced team has all nine covered. Gaps are best filled on purpose.</p></div>'+
+'<div class="row"><button class="btn" id="copy">Copy my result</button><button class="ghost" id="again">Take it again</button></div><p class="mute" id="msg" role="status" style="margin-top:14px"></p>';
+app.innerHTML=h;st.txt="My team roles: primary "+nm(p)+", secondary "+nm(q)+". Quietest: "+nm(low[1])+", "+nm(low[0])+"."}
+app.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+if(t.id==="go"){fresh();quiz()}
+else if(t.dataset.i!==undefined){pick(+t.dataset.i)}
+else if(t.id==="next"){if(st.q<Q.length-1){st.q++;quiz()}else{results()}window.scrollTo(0,0)}
+else if(t.id==="back"){st.q--;quiz()}
+else if(t.id==="again"){fresh();quiz();window.scrollTo(0,0)}
+else if(t.id==="copy"){var m=document.getElementById("msg");
+try{navigator.clipboard.writeText(st.txt).then(function(){m.textContent="Copied."},function(){m.textContent=st.txt})}catch(x){m.textContent=st.txt}}});
+intro();
+</script>
+</body>
+</html>
